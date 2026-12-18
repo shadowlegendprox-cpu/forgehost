@@ -1,0 +1,604 @@
+/* =========================================
+   Forgehost - foglio di stile
+   Tema chiaro "sala server": acciaio, verde scuro, giallo segnale
+   ========================================= */
+
+:root {
+  --bg: #E7ECE8;        /* sfondo chiaro, grigio acciaio */
+  --panel: #F4F7F5;     /* superfici più chiare */
+  --ink: #142821;       /* testo e rack, verde quasi nero */
+  --steel: #56675F;     /* testo secondario */
+  --line: #C6D0CA;      /* bordi */
+  --signal: #F7C531;    /* giallo segnale (accento) */
+  --led: #3DDC84;       /* led verde: online */
+  --busy: #FF9F1C;      /* led arancione: quasi pieno */
+
+  --max: 1140px;
+  --pad: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  line-height: 1.05;
+}
+
+/* Titoli "larghi" grazie all'asse wdth del font Archivo */
+h1, h2 {
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: clamp(1.9rem, 4vw, 2.75rem);
+  margin-bottom: 2rem;
+}
+
+h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.wrap {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding-left: var(--pad);
+  padding-right: var(--pad);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0.5rem;
+  background: var(--signal);
+  padding: 0.5rem 1rem;
+  z-index: 10;
+}
+
+.skip-link:focus {
+  left: 0.5rem;
+}
+
+/* ---------- Header ---------- */
+
+.header {
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-stretch: 125%;
+  font-weight: 800;
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+
+/* Icona del logo: tre "unità" di un rack */
+.logo-icon {
+  width: 22px;
+  height: 22px;
+  background:
+    linear-gradient(var(--ink) 0 0) 0 0 / 100% 6px no-repeat,
+    linear-gradient(var(--ink) 0 0) 0 8px / 100% 6px no-repeat,
+    linear-gradient(var(--signal) 0 0) 0 16px / 100% 6px no-repeat;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.nav a {
+  text-decoration: none;
+  color: var(--steel);
+  font-size: 0.95rem;
+}
+
+.nav a:hover {
+  color: var(--ink);
+}
+
+.nav .nav-button {
+  color: var(--ink);
+  background: var(--signal);
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+}
+
+/* ---------- Bottoni ---------- */
+
+.button {
+  display: inline-block;
+  padding: 0.85rem 1.4rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid var(--ink);
+  transition: transform 0.12s, background-color 0.12s;
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button-primary {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.button-primary:hover {
+  background: #24453A;
+}
+
+.button-secondary {
+  background: transparent;
+}
+
+.button-secondary:hover {
+  background: var(--panel);
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+  padding-top: clamp(3rem, 8vw, 6rem);
+  padding-bottom: clamp(3rem, 8vw, 6rem);
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 5.2vw, 4rem);
+  margin-bottom: 1.5rem;
+}
+
+.lead {
+  font-size: 1.2rem;
+  color: var(--steel);
+  max-width: 34rem;
+  margin-bottom: 2rem;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.hero-note {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--steel);
+}
+
+/* Il rack: è l'elemento "memorabile" della pagina */
+.rack {
+  background: var(--ink);
+  padding: 14px 18px;
+  border-radius: 6px;
+  box-shadow:
+    inset 6px 0 0 #2A3F37,
+    inset -6px 0 0 #2A3F37,
+    0 30px 60px -30px rgba(20, 40, 33, 0.6);
+}
+
+.rack-unit {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.95rem 1rem;
+  margin-bottom: 8px;
+  background: #22362F;
+  border-top: 1px solid #355047;
+  color: #DCE6E0;
+  font-size: 0.95rem;
+}
+
+.unit-name {
+  font-weight: 600;
+}
+
+.unit-game {
+  color: #93A89E;
+  font-size: 0.85rem;
+}
+
+.unit-players {
+  font-variant-numeric: tabular-nums;
+  font-stretch: 75%;
+  font-weight: 700;
+  color: var(--signal);
+}
+
+.led {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.led-on {
+  background: var(--led);
+  box-shadow: 0 0 10px var(--led);
+  animation: blink 2.4s infinite;
+}
+
+.led-busy {
+  background: var(--busy);
+  box-shadow: 0 0 10px var(--busy);
+  animation: blink 0.9s infinite;
+}
+
+/* I led lampeggiano a tempi diversi */
+.rack-unit:nth-child(2) .led { animation-delay: 0.7s; }
+.rack-unit:nth-child(4) .led { animation-delay: 1.3s; }
+
+@keyframes blink {
+  0%, 85%, 100% { opacity: 1; }
+  90% { opacity: 0.35; }
+}
+
+/* Griglia di aerazione in fondo al rack */
+.rack-vents {
+  height: 34px;
+  background: repeating-linear-gradient(90deg, #2A3F37 0 6px, transparent 6px 12px);
+  opacity: 0.8;
+}
+
+/* ---------- Giochi ---------- */
+
+.games {
+  background: var(--ink);
+  color: var(--bg);
+  padding: clamp(3.5rem, 8vw, 5.5rem) 0;
+}
+
+.game-list {
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.game-list li {
+  border: 1px solid #3A574C;
+  padding: 0.55rem 1rem;
+  font-weight: 600;
+}
+
+.games-note {
+  color: #A9BDB3;
+  margin: 0;
+}
+
+/* ---------- Funzionalità ---------- */
+
+.features {
+  padding-top: clamp(4rem, 9vw, 6.5rem);
+  padding-bottom: clamp(2rem, 5vw, 3rem);
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 2px solid var(--ink);
+}
+
+.feature {
+  padding: 1.5rem 1.5rem 1.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.feature h3 {
+  margin-bottom: 0.5rem;
+}
+
+.feature p {
+  margin: 0;
+  color: var(--steel);
+}
+
+/* La funzionalità principale occupa più spazio */
+.feature-big {
+  grid-row: span 2;
+  padding-right: 2.5rem;
+  border-right: 1px solid var(--line);
+}
+
+.feature-big h3 {
+  font-size: 1.6rem;
+  font-stretch: 112%;
+  margin-bottom: 1rem;
+}
+
+.feature:not(.feature-big) {
+  padding-left: 1.5rem;
+}
+
+/* ---------- Regioni ---------- */
+
+.regions {
+  padding-top: clamp(3rem, 7vw, 5rem);
+  padding-bottom: clamp(4rem, 9vw, 6.5rem);
+}
+
+.region-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.region-table th,
+.region-table td {
+  text-align: left;
+  padding: 0.85rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.region-table th {
+  font-size: 0.85rem;
+  color: var(--steel);
+  font-weight: 600;
+}
+
+.region-table td:first-child {
+  font-weight: 700;
+}
+
+.status::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+  background: #1FAE61;
+}
+
+.status-soon::before {
+  background: var(--steel);
+}
+
+/* ---------- Prezzi ---------- */
+
+.pricing {
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: clamp(4rem, 9vw, 6.5rem) 0;
+}
+
+.pricing h2 {
+  margin-bottom: 0.75rem;
+}
+
+.pricing-lead {
+  color: var(--steel);
+  margin-bottom: 2.5rem;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.price-table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+}
+
+.price-table th,
+.price-table td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.price-table thead th {
+  font-stretch: 125%;
+  font-weight: 800;
+  font-size: 1.3rem;
+  border-bottom: 2px solid var(--ink);
+}
+
+.price-table tbody th {
+  font-weight: 600;
+  color: var(--steel);
+  width: 22%;
+}
+
+.price {
+  font-size: 2.2rem;
+  font-stretch: 125%;
+  font-weight: 800;
+}
+
+/* La colonna consigliata */
+.price-table .highlight {
+  background: #FFF6D6;
+}
+
+.price-table thead .highlight {
+  background: var(--signal);
+}
+
+.tag {
+  display: block;
+  font-stretch: 100%;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.price-table tr:last-child td,
+.price-table tr:last-child th {
+  border-bottom: none;
+}
+
+/* ---------- FAQ ---------- */
+
+.faq {
+  padding-top: clamp(4rem, 9vw, 6.5rem);
+  padding-bottom: clamp(4rem, 9vw, 6.5rem);
+}
+
+details {
+  max-width: 820px;
+  border-bottom: 1px solid var(--line);
+}
+
+summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 1.2rem 2rem 1.2rem 0;
+  font-weight: 700;
+  font-size: 1.1rem;
+  position: relative;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Il "+" che diventa "−" quando apri la domanda */
+summary::after {
+  content: "+";
+  position: absolute;
+  right: 0.25rem;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+details[open] summary::after {
+  content: "−";
+}
+
+details p {
+  color: var(--steel);
+  max-width: 40rem;
+  padding-bottom: 0.5rem;
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+.footer .logo-icon {
+  background:
+    linear-gradient(var(--bg) 0 0) 0 0 / 100% 6px no-repeat,
+    linear-gradient(var(--bg) 0 0) 0 8px / 100% 6px no-repeat,
+    linear-gradient(var(--signal) 0 0) 0 16px / 100% 6px no-repeat;
+}
+
+.footer-note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #A9BDB3;
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 820px) {
+  .nav a:not(.nav-button) {
+    display: none;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-big {
+    grid-row: auto;
+    border-right: none;
+    padding-right: 0;
+  }
+
+  .feature:not(.feature-big) {
+    padding-left: 0;
+  }
+
+  .unit-game {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .led-on,
+  .led-busy {
+    animation: none;
+  }
+
+  .button {
+    transition: none;
+  }
+}

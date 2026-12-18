@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forgehost | Game server hosting</title>
+  <meta name="description" content="Forgehost: game servers for Minecraft, Valheim, Rust and more. Online in a minute, backed up every night.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="logo" href="#">
+        <span class="logo-icon" aria-hidden="true"></span>
+        Forgehost
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#games">Games</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-button" href="#pricing">Start a server</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <h1>Game servers that stay up when your friends log on.</h1>
+        <p class="lead">
+          Pick a game, pick a region, and your server is online in about a minute.
+          Mods install in one click and your world is backed up every night.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#pricing">Start a server</a>
+          <a class="button button-secondary" href="#games">See supported games</a>
+        </div>
+        <p class="hero-note">No contract. Cancel whenever you want.</p>
+      </div>
+
+      <!-- Il "rack" di server fatto solo con HTML e CSS -->
+      <div class="rack" role="img" aria-label="A server rack with four game servers online">
+        <div class="rack-unit">
+          <span class="led led-on"></span>
+          <span class="unit-name">Survival world</span>
+          <span class="unit-game">Minecraft</span>
+          <span class="unit-players">18 / 40</span>
+        </div>
+        <div class="rack-unit">
+          <span class="led led-on"></span>
+          <span class="unit-name">Viking crew</span>
+          <span class="unit-game">Valheim</span>
+          <span class="unit-players">6 / 10</span>
+        </div>
+        <div class="rack-unit">
+          <span class="led led-busy"></span>
+          <span class="unit-name">Weekly wipe</span>
+          <span class="unit-game">Rust</span>
+          <span class="unit-players">97 / 100</span>
+        </div>
+        <div class="rack-unit">
+          <span class="led led-on"></span>
+          <span class="unit-name">Friday night</span>
+          <span class="unit-game">Project Zomboid</span>
+          <span class="unit-players">4 / 8</span>
+        </div>
+        <div class="rack-vents" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- GIOCHI -->
+    <section class="games" id="games">
+      <div class="wrap">
+        <h2>Supported games</h2>
+        <ul class="game-list">
+          <li>Minecraft</li>
+          <li>Valheim</li>
+          <li>Rust</li>
+          <li>ARK: Survival Ascended</li>
+          <li>Palworld</li>
+          <li>Terraria</li>
+          <li>Project Zomboid</li>
+          <li>Counter-Strike 2</li>
+          <li>7 Days to Die</li>
+          <li>Satisfactory</li>
+        </ul>
+        <p class="games-note">Don't see your game? Ask us on Discord and we'll tell you if we can run it.</p>
+      </div>
+    </section>
+
+    <!-- FUNZIONALITÀ -->
+    <section class="features wrap" id="features">
+      <h2>What you get on every plan</h2>
+      <div class="feature-grid">
+        <div class="feature feature-big">
+          <h3>A control panel your friends can use too</h3>
+          <p>Start, stop and restart the server, edit settings and read the console from your browser. Give your admins their own login with only the permissions they need.</p>
+        </div>
+        <div class="feature">
+          <h3>Nightly backups</h3>
+          <p>We keep the last 7 days. Restore any of them in two clicks.</p>
+        </div>
+        <div class="feature">
+          <h3>One-click mods</h3>
+          <p>Install mod packs and plugins without touching a single file.</p>
+        </div>
+        <div class="feature">
+          <h3>DDoS protection</h3>
+          <p>Attacks are filtered before they reach your server.</p>
+        </div>
+        <div class="feature">
+          <h3>Fast NVMe storage</h3>
+          <p>Worlds load quickly, even big ones.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGIONI -->
+    <section class="regions wrap">
+      <h2>Pick the region closest to your players</h2>
+      <table class="region-table">
+        <thead>
+          <tr>
+            <th scope="col">Location</th>
+            <th scope="col">Best for</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Frankfurt</td>
+            <td>Central Europe</td>
+            <td><span class="status">Online</span></td>
+          </tr>
+          <tr>
+            <td>Milan</td>
+            <td>Italy and southern Europe</td>
+            <td><span class="status">Online</span></td>
+          </tr>
+          <tr>
+            <td>London</td>
+            <td>UK and Ireland</td>
+            <td><span class="status">Online</span></td>
+          </tr>
+          <tr>
+            <td>New York</td>
+            <td>US east coast</td>
+            <td><span class="status">Online</span></td>
+          </tr>
+          <tr>
+            <td>Singapore</td>
+            <td>Southeast Asia</td>
+            <td><span class="status status-soon">Coming soon</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- PREZZI -->
+    <section class="pricing" id="pricing">
+      <div class="wrap">
+        <h2>Pricing</h2>
+        <p class="pricing-lead">Prices are per month. Upgrade or downgrade any time and keep your world.</p>
+
+        <div class="table-scroll">
+          <table class="price-table">
+            <thead>
+              <tr>
+                <th scope="col"><span class="visually-hidden">Feature</span></th>
+                <th scope="col">Spark</th>
+                <th scope="col" class="highlight">Ember <span class="tag">Most picked</span></th>
+                <th scope="col">Blaze</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Price</th>
+                <td><strong class="price">€4</strong></td>
+                <td class="highlight"><strong class="price">€9</strong></td>
+                <td><strong class="price">€18</strong></td>
+              </tr>
+              <tr>
+                <th scope="row">RAM</th>
+                <td>4 GB</td>
+                <td class="highlight">8 GB</td>
+                <td>16 GB</td>
+              </tr>
+              <tr>
+                <th scope="row">Good for</th>
+                <td>Up to 10 players</td>
+                <td class="highlight">Up to 40 players</td>
+                <td>100+ players or big mod packs</td>
+              </tr>
+              <tr>
+                <th scope="row">Storage</th>
+                <td>25 GB</td>
+                <td class="highlight">60 GB</td>
+                <td>150 GB</td>
+              </tr>
+              <tr>
+                <th scope="row">Backups</th>
+                <td>7 days</td>
+                <td class="highlight">7 days</td>
+                <td>14 days</td>
+              </tr>
+              <tr>
+                <th scope="row">Priority support</th>
+                <td>No</td>
+                <td class="highlight">Yes</td>
+                <td>Yes</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="visually-hidden">Choose a plan</span></th>
+                <td><a class="button button-secondary" href="#">Choose Spark</a></td>
+                <td class="highlight"><a class="button button-primary" href="#">Choose Ember</a></td>
+                <td><a class="button button-secondary" href="#">Choose Blaze</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ: si aprono senza JavaScript grazie a <details> -->
+    <section class="faq wrap" id="faq">
+      <h2>Questions</h2>
+
+      <details>
+        <summary>How fast is my server ready?</summary>
+        <p>Usually in about a minute after payment. You'll get the IP address by email and in the control panel.</p>
+      </details>
+
+      <details>
+        <summary>Can I move my existing world?</summary>
+        <p>Yes. Upload your world folder from the control panel, or send it to us and we'll move it for free.</p>
+      </details>
+
+      <details>
+        <summary>Can I change game later?</summary>
+        <p>Yes. You can switch game from the control panel. Make a backup first, because the old files get replaced.</p>
+      </details>
+
+      <details>
+        <summary>What happens if I stop paying?</summary>
+        <p>Your server goes offline and we keep your files for 14 days, so you can come back without losing anything.</p>
+      </details>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p class="logo">
+        <span class="logo-icon" aria-hidden="true"></span>
+        Forgehost
+      </p>
+      <p class="footer-note">Forgehost is a fictional company. This page is a web design project.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
